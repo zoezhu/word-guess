@@ -1,0 +1,63 @@
+name: Release macOS app
+
+on:
+  push:
+    tags:
+      - 'v*'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: release-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  release:
+    if: startsWith(github.ref, 'refs/tags/v')
+    runs-on: macos-15
+    timeout-minutes: 20
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
+        with:
+          node-version-file: .nvmrc
+          package-manager-cache: false
+      - name: Verify release version
+        run: |
+          node --input-type=module <<'JS'
+          import { readFileSync } from 'node:fs';
+          const { version } = JSON.parse(readFileSync('package.json', 'utf8'));
+          if (process.env.GITHUB_REF_NAME !== `v${version}`) {
+            throw new Error('The release tag must match package.json version');
+          }
+          JS
+      - run: npm ci
+      - run: npm run check
+      - run: npm test
+      - name: Build Apple Silicon app
+        run: npm run dist:mac -- --publish never
+      - name: Publish download
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          archive="release/word-guess-${GITHUB_REF_NAME#v}-arm64-mac.zip"
+          unzip -t "$archive"
+          cat > "$RUNNER_TEMP/release-notes.md" <<'NOTES'
+          输入法大小的 Emoji 猜词小游戏，打开就能玩，无需账号，完全离线。
+
+          **适用于 macOS 13 或更新版本的 Apple 芯片（M 系列）Mac。**
+
+          下载下方 `.zip` 安装包并解压，将 `word-guess.app` 拖入「应用程序」，打开后输入答案，按 Enter 提交。
+
+          当前安装包尚未进行 Apple 开发者签名与公证。
+          NOTES
+          gh release create "$GITHUB_REF_NAME" "$archive" \
+            --verify-tag --title "word-guess $GITHUB_REF_NAME" \
+            --notes-file "$RUNNER_TEMP/release-notes.md"

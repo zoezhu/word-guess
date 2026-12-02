@@ -41,6 +41,10 @@ npm run dist:mac
 
 `dist:mac` 为当前 Apple Silicon 版本生成 `.app` 和 ZIP，输出到 `release/`。这是本地未公证的开发构建；正式对外分发需要开发者签名与公证。Windows / Linux 的打包命令已预留，应在对应系统验证后使用。
 
+## 发布应用
+
+更新 `package.json` 与 `package-lock.json` 中的版本号并提交后，推送同版本的标签（例如 `v0.2.2`）。GitHub Actions 会检查版本、运行测试、构建 Apple 芯片 Mac 安装包并发布到 Releases，README 的下载入口会指向最新版本。发布说明在 `.github/workflows/release.yml` 中维护。
+
 ## 题库与存档
 
 内置 **1,200 题 / 9 类**：成语 **400 题**；歌曲名、城市 / 地名、人物名、影视剧名、食物 / 饮品、动物 / 植物、品牌名、日常词语 / 热梗各 **100 题**。每题标注 `easy`（简单）、`normal`（一般）或 `hard`（难），每个分类都覆盖三档。难度按直观识别、关系发现、典故或多条线索交叉推理进行编辑分级，不按困难题配额凑数。
