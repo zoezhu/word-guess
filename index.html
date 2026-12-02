@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'"
+    />
+    <meta name="color-scheme" content="light dark" />
+    <title>word-guess</title>
+    <link rel="stylesheet" href="./src/styles.css" />
+    <script type="module" src="./src/app.js"></script>
+  </head>
+  <body>
+    <main id="emoji-pocket-preview" data-layout="line" aria-label="word-guess">
+      <div class="ep-stage">
+        <div class="ep-position">
+          <form class="ep-strip" aria-label="Emoji 猜词" autocomplete="off">
+            <span class="ep-grip" aria-hidden="true" title="拖动小窗">⠿</span>
+            <div class="ep-clue" role="img" aria-label="正在准备题目"></div>
+            <span class="ep-divider" aria-hidden="true"></span>
+            <div class="ep-field">
+              <label class="ep-sr" for="ep-answer">答案</label>
+              <input
+                id="ep-answer"
+                name="answer"
+                type="text"
+                placeholder="猜一猜"
+                maxlength="64"
+                spellcheck="false"
+                aria-describedby="ep-live"
+                enterkeyhint="done"
+              />
+              <span class="ep-feedback" hidden aria-hidden="true"></span>
+              <button class="ep-submit" type="button" aria-label="提交答案" title="提交 · Enter">
+                ↵
+              </button>
+            </div>
+            <button
+              class="ep-icon ep-hint"
+              type="button"
+              aria-label="提示首字"
+              title="提示首字 · 再点查看答案"
+            >
+              ?
+            </button>
+            <button class="ep-icon ep-next" type="button" aria-label="换一题" title="换一题">
+              <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.7"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <path d="m9 6 6 6-6 6" />
+              </svg>
+            </button>
+            <button class="ep-icon ep-fold" type="button" aria-label="收起小窗" title="收起 · Esc">
+              <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.7"
+                stroke-linecap="round"
+                aria-hidden="true"
+              >
+                <path d="M5 12h14" />
+              </svg>
+            </button>
+          </form>
+          <button
+            class="ep-restore"
+            type="button"
+            aria-label="展开猜词小条"
+            title="继续猜词"
+            hidden
+          >
+            <span aria-hidden="true">···</span>
+          </button>
+        </div>
+      </div>
+      <div id="ep-live" class="ep-sr" role="status" aria-live="polite" aria-atomic="true"></div>
+      <div class="ep-save-error ep-sr" role="alert" hidden>进度暂未保存，请稍后重试。</div>
+    </main>
+  </body>
+</html>

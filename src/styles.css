@@ -1,0 +1,408 @@
+:root {
+  color-scheme: light dark;
+}
+.ep-explanation-tooltip {
+  position: fixed;
+  z-index: 10;
+  width: 320px;
+  max-width: calc(100vw - 16px);
+  max-height: 160px;
+  overflow: hidden;
+  box-sizing: border-box;
+  padding: 8px 10px;
+  border: 1px solid light-dark(#e5e6e9, #414348);
+  border-radius: 8px;
+  background: light-dark(#fff, #262729);
+  color: light-dark(#34363b, #e5e6e9);
+  box-shadow: 0 2px 8px light-dark(#20252d17, #00000042);
+  font:
+    12px/1.5 -apple-system,
+    BlinkMacSystemFont,
+    'PingFang SC',
+    sans-serif;
+  overflow-wrap: anywhere;
+  pointer-events: none;
+}
+.ep-explanation-answer {
+  margin-bottom: 2px;
+  font-weight: 600;
+}
+html,
+body {
+  margin: 0;
+  min-width: 0;
+  background: transparent;
+}
+body {
+  -webkit-font-smoothing: antialiased;
+}
+button {
+  cursor: pointer;
+}
+button,
+input,
+label {
+  -webkit-app-region: no-drag;
+}
+button:focus-visible,
+input:focus-visible {
+  outline: 2px solid light-dark(#9aafc4, #788b9e);
+  outline-offset: 1px;
+}
+#emoji-pocket-preview {
+  --ep-paper: light-dark(#ffffff, #262729);
+  --ep-ink: light-dark(#34363b, #e5e6e9);
+  --ep-subtle: light-dark(#7a7e86, #aaaeb6);
+  --ep-line: light-dark(#e5e6e9, #414348);
+  --ep-input: light-dark(#f5f6f7, #303236);
+  --ep-hover: light-dark(#eeeff1, #3a3c41);
+  --ep-shadow: light-dark(#20252d17, #00000042);
+  --ep-positive: light-dark(#397555, #97ccab);
+  --ep-negative: light-dark(#a65b45, #e5aa94);
+  color: var(--ep-ink);
+  width: 100%;
+  font-family: -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', sans-serif;
+}
+#emoji-pocket-preview * {
+  box-sizing: border-box;
+}
+#emoji-pocket-preview [hidden] {
+  display: none !important;
+}
+#emoji-pocket-preview .ep-stage {
+  min-height: 180px;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  padding: 48px 8px;
+}
+#emoji-pocket-preview .ep-position {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: min(100%, 360px);
+  position: relative;
+  touch-action: pan-y;
+}
+#emoji-pocket-preview .ep-strip {
+  display: grid;
+  grid-template-columns: 10px minmax(78px, 1fr) 1px 98px repeat(3, 24px);
+  grid-template-areas: 'grip clue divider field hint next fold';
+  align-items: center;
+  gap: 5px;
+  width: 100%;
+  height: 40px;
+  margin: 0;
+  padding: 5px 8px;
+  border: 1px solid var(--ep-line);
+  border-radius: 10px;
+  background: var(--ep-paper);
+  box-shadow:
+    0 3px 12px var(--ep-shadow),
+    0 1px 2px var(--ep-shadow);
+  color: var(--ep-ink);
+}
+#emoji-pocket-preview .ep-grip {
+  grid-area: grip;
+  font-size: 16px;
+  line-height: 1;
+  color: var(--ep-subtle);
+  opacity: 0.65;
+  cursor: grab;
+  user-select: none;
+  touch-action: none;
+}
+#emoji-pocket-preview .ep-clue {
+  grid-area: clue;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 5px;
+  font-size: 21px;
+  line-height: 1;
+  white-space: nowrap;
+  user-select: none;
+  font-family: 'Apple Color Emoji', 'Segoe UI Emoji', 'Noto Color Emoji', sans-serif;
+  min-width: 0;
+  height: 26px;
+  container-type: inline-size;
+}
+#emoji-pocket-preview .ep-composition {
+  position: relative;
+  flex: none;
+  width: min(108px, 100%);
+  aspect-ratio: 108 / 26;
+  container-type: inline-size;
+}
+#emoji-pocket-preview .ep-glyph {
+  position: absolute;
+  display: block;
+  left: calc(var(--clue-x) * 100% / 108);
+  top: calc(var(--clue-y) * 100% / 26);
+  width: calc(var(--clue-size) * 100cqw / 108);
+  height: calc(var(--clue-size) * 100cqw / 108);
+  font-size: calc(var(--clue-size) * 100cqw / 108);
+  line-height: 1;
+  text-align: center;
+  transform: translate(-50%, -50%) rotate(var(--clue-rotation)) scaleX(var(--clue-flip));
+}
+#emoji-pocket-preview .ep-divider {
+  grid-area: divider;
+  height: 16px;
+  background: var(--ep-line);
+}
+#emoji-pocket-preview .ep-field {
+  grid-area: field;
+  position: relative;
+  min-width: 0;
+  height: 26px;
+}
+#emoji-pocket-preview .ep-hint {
+  grid-area: hint;
+}
+#emoji-pocket-preview .ep-next {
+  grid-area: next;
+}
+#emoji-pocket-preview .ep-fold {
+  grid-area: fold;
+}
+#emoji-pocket-preview .ep-field input {
+  width: 100%;
+  height: 100%;
+  padding: 0 22px 0 7px;
+  border: 1px solid transparent;
+  border-radius: 5px;
+  background: var(--ep-input);
+  font:
+    400 12px/1.5 -apple-system,
+    BlinkMacSystemFont,
+    'PingFang SC',
+    'Microsoft YaHei',
+    sans-serif;
+  color: var(--ep-ink);
+  caret-color: var(--ep-ink);
+}
+#emoji-pocket-preview .ep-field input::placeholder {
+  color: var(--ep-subtle);
+  opacity: 1;
+}
+#emoji-pocket-preview .ep-strip[data-status='wrong'] input {
+  border-color: var(--ep-negative);
+}
+#emoji-pocket-preview .ep-strip[data-status='revealed'] input {
+  padding: 0 7px;
+}
+#emoji-pocket-preview .ep-icon:disabled {
+  cursor: default;
+  opacity: 0.55;
+}
+#emoji-pocket-preview button {
+  font-family: inherit;
+}
+#emoji-pocket-preview .ep-icon,
+#emoji-pocket-preview .ep-submit {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  padding: 0;
+  border: 0;
+  border-radius: 5px;
+  color: var(--ep-subtle);
+  background: transparent;
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 1;
+}
+#emoji-pocket-preview .ep-icon {
+  width: 24px;
+  height: 26px;
+}
+#emoji-pocket-preview .ep-icon svg {
+  width: 14px;
+  height: 14px;
+}
+#emoji-pocket-preview .ep-submit {
+  position: absolute;
+  right: 2px;
+  top: 2px;
+  width: 19px;
+  height: 22px;
+  z-index: 2;
+  font-size: 12px;
+}
+#emoji-pocket-preview .ep-icon:hover,
+#emoji-pocket-preview .ep-submit:hover {
+  background: var(--ep-hover);
+  color: var(--ep-ink);
+}
+#emoji-pocket-preview .ep-feedback {
+  position: absolute;
+  inset: 1px 21px 1px 1px;
+  display: flex;
+  align-items: center;
+  padding-left: 6px;
+  border-radius: 4px 0 0 4px;
+  background: var(--ep-input);
+  pointer-events: none;
+  white-space: nowrap;
+  font-size: 12px;
+  line-height: 1;
+  color: var(--ep-subtle);
+}
+#emoji-pocket-preview .ep-strip[data-status='correct'] .ep-feedback {
+  color: var(--ep-positive);
+}
+#emoji-pocket-preview .ep-strip[data-status='wrong'] .ep-feedback {
+  color: var(--ep-negative);
+}
+#emoji-pocket-preview .ep-restore {
+  width: 34px;
+  height: 20px;
+  padding: 0 0 5px;
+  border: 1px solid var(--ep-line);
+  border-radius: 8px;
+  box-shadow: 0 2px 6px var(--ep-shadow);
+  background: var(--ep-paper);
+  color: var(--ep-subtle);
+  font-size: 18px;
+  line-height: 1;
+  letter-spacing: 1px;
+}
+#emoji-pocket-preview .ep-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+@media (max-width: 380px) {
+  body[data-runtime='browser'] #emoji-pocket-preview[data-layout='line'] .ep-strip {
+    grid-template-columns: 8px minmax(76px, 1fr) 1px minmax(70px, 90px) repeat(3, 24px);
+    gap: 3px;
+    padding-inline: 6px;
+  }
+  body[data-runtime='browser'] #emoji-pocket-preview[data-layout='line'] .ep-clue {
+    gap: 2px;
+    font-size: 19px;
+  }
+}
+
+/* Only the compact game occupies the desktop window. Settings live in native menus. */
+#emoji-pocket-preview .ep-position {
+  justify-content: flex-end;
+  max-width: 100%;
+}
+#emoji-pocket-preview .ep-strip {
+  flex: none;
+  max-width: 100%;
+}
+body[data-runtime='desktop'] {
+  overflow: hidden;
+}
+body[data-runtime='desktop'] #emoji-pocket-preview .ep-stage {
+  min-height: 0;
+  padding: 8px;
+  justify-content: flex-end;
+}
+body[data-runtime='desktop'] .ep-grip,
+body[data-runtime='desktop'] .ep-clue {
+  -webkit-app-region: drag;
+}
+body[data-runtime='browser'] #emoji-pocket-preview .ep-stage {
+  padding: 48px 8px;
+  background-image: radial-gradient(light-dark(#1d273514, #ffffff14) 0.7px, transparent 0.7px);
+  background-size: 16px 16px;
+}
+body #emoji-pocket-preview[data-layout='line'] .ep-strip[data-status='revealed'] {
+  grid-template-columns: 10px minmax(78px, 1fr) 1px 120px repeat(3, 24px);
+}
+body[data-runtime='browser']
+  #emoji-pocket-preview[data-layout='line']
+  .ep-strip[data-status='revealed'] {
+  grid-template-columns: 8px minmax(76px, 1fr) 1px 120px repeat(3, 24px);
+}
+#emoji-pocket-preview[data-layout='stacked'] .ep-strip {
+  grid-template-columns: minmax(0, 1fr) 28px 28px;
+  grid-template-areas: 'clue clue fold' 'field hint next';
+  grid-template-rows: 26px 26px;
+  gap: 8px 6px;
+  padding: 10px 12px;
+}
+#emoji-pocket-preview[data-layout='stacked'] .ep-divider {
+  display: none;
+}
+#emoji-pocket-preview[data-layout='stacked'] .ep-grip {
+  display: none;
+}
+#emoji-pocket-preview[data-layout='stacked'] .ep-clue {
+  gap: 7px;
+  font-size: 22px;
+}
+#emoji-pocket-preview[data-layout='stacked'] .ep-icon {
+  width: 28px;
+}
+@media (pointer: coarse) {
+  #emoji-pocket-preview .ep-strip {
+    height: 54px !important;
+    grid-template-columns: minmax(70px, 1fr) 1px minmax(70px, 92px) repeat(3, 44px);
+    grid-template-areas: 'clue divider field hint next fold';
+    padding: 4px;
+    gap: 1px;
+  }
+  #emoji-pocket-preview .ep-grip {
+    display: none;
+  }
+  #emoji-pocket-preview .ep-clue {
+    font-size: 18px;
+    gap: 1px;
+  }
+  #emoji-pocket-preview .ep-icon {
+    width: 44px;
+    height: 44px;
+  }
+  #emoji-pocket-preview .ep-field {
+    height: 44px;
+  }
+  #emoji-pocket-preview .ep-field input {
+    padding-inline: 5px;
+    font-size: 16px;
+  }
+  #emoji-pocket-preview .ep-field input::placeholder {
+    font-size: 12px;
+  }
+  #emoji-pocket-preview .ep-submit {
+    display: none;
+  }
+  #emoji-pocket-preview .ep-feedback {
+    right: 1px;
+  }
+  #emoji-pocket-preview .ep-restore {
+    width: 44px;
+    height: 44px;
+  }
+  body #emoji-pocket-preview[data-layout='line'] .ep-strip[data-status='revealed'],
+  body[data-runtime='browser']
+    #emoji-pocket-preview[data-layout='line']
+    .ep-strip[data-status='revealed'] {
+    grid-template-columns: minmax(40px, 1fr) 1px 116px repeat(3, 44px);
+  }
+  #emoji-pocket-preview[data-layout='stacked'] .ep-position {
+    min-width: 228px;
+  }
+  #emoji-pocket-preview[data-layout='stacked'] .ep-strip {
+    height: 108px !important;
+    grid-template-columns: minmax(98px, 1fr) 44px 44px;
+    grid-template-areas: 'clue clue fold' 'field hint next';
+    grid-template-rows: 44px 44px;
+    padding: 7px;
+    gap: 4px;
+  }
+  #emoji-pocket-preview[data-layout='stacked'] .ep-icon {
+    width: 44px;
+  }
+}

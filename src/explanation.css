@@ -1,0 +1,41 @@
+:root {
+  color-scheme: light dark;
+}
+html,
+body {
+  margin: 0;
+  background: transparent;
+}
+body {
+  padding: 4px;
+  font-family: -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+.explanation-card {
+  padding: 8px 10px;
+  border: 1px solid light-dark(#e5e6e9, #414348);
+  border-radius: 8px;
+  color: light-dark(#34363b, #e5e6e9);
+  background: light-dark(#ffffff, #262729);
+  box-shadow: 0 2px 4px light-dark(#20252d17, #00000042);
+}
+.explanation-answer {
+  margin-bottom: 4px;
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 16px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.explanation-text {
+  margin: 0;
+  font-size: 12px;
+  line-height: 18px;
+  color: light-dark(#5d626a, #c1c4cb);
+  overflow-wrap: anywhere;
+  overflow: hidden;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 6;
+}

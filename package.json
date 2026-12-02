@@ -1,0 +1,83 @@
+{
+  "name": "word-guess",
+  "version": "0.2.2",
+  "description": "一个输入法大小的 Emoji 猜词桌面小游戏",
+  "private": true,
+  "type": "module",
+  "main": "electron/main.cjs",
+  "author": "word-guess",
+  "license": "UNLICENSED",
+  "engines": {
+    "node": ">=22.12.0"
+  },
+  "scripts": {
+    "start": "electron .",
+    "dev": "electron .",
+    "preview": "node scripts/preview.mjs",
+    "test": "node --test test/*.test.js test/*.test.cjs",
+    "test:desktop": "electron scripts/smoke-clues.cjs",
+    "test:library": "electron scripts/smoke-library.cjs",
+    "test:explanations": "electron scripts/smoke-explanations.cjs",
+    "format": "prettier . --write",
+    "format:check": "prettier . --check",
+    "check": "npm run format:check && node scripts/check.mjs",
+    "bank:build": "node scripts/build-bank.mjs",
+    "bank:check": "node scripts/check-bank.mjs",
+    "pack": "electron-builder --dir",
+    "dist:mac": "electron-builder --mac zip --arm64",
+    "dist:win": "electron-builder --win portable --x64",
+    "dist:linux": "electron-builder --linux AppImage --x64"
+  },
+  "devDependencies": {
+    "electron": "45.5.0",
+    "electron-builder": "26.18.0",
+    "prettier": "3.10.1"
+  },
+  "overrides": {
+    "app-builder-lib": {
+      "minimatch": "11.0.10"
+    },
+    "@electron/universal": {
+      "minimatch": "11.0.10"
+    }
+  },
+  "build": {
+    "appId": "local.wordguess.desktop",
+    "productName": "word-guess",
+    "asar": true,
+    "directories": {
+      "output": "release"
+    },
+    "files": [
+      "index.html",
+      "src/**/*",
+      "electron/**/*",
+      "assets/**/*",
+      "package.json"
+    ],
+    "mac": {
+      "icon": "assets/icon.icns",
+      "category": "public.app-category.word-games",
+      "target": [
+        "zip"
+      ],
+      "identity": null,
+      "extendInfo": {
+        "LSUIElement": true
+      }
+    },
+    "win": {
+      "target": [
+        "portable"
+      ],
+      "icon": "assets/icon.ico"
+    },
+    "linux": {
+      "target": [
+        "AppImage"
+      ],
+      "category": "Game",
+      "icon": "assets/icon.png"
+    }
+  }
+}
