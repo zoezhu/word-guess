@@ -43,7 +43,7 @@ npm run dist:mac
 
 ## 发布应用
 
-更新 `package.json` 与 `package-lock.json` 中的版本号并提交后，推送同版本的标签（例如 `v0.2.2`）。GitHub Actions 会检查版本、运行测试、构建 Apple 芯片 Mac 安装包并发布到 Releases，README 的下载入口会指向最新版本。发布说明在 `.github/workflows/release.yml` 中维护。
+更新 `package.json` 与 `package-lock.json` 中的版本号并提交后，推送同版本的标签（例如 `v0.2.2`）。GitHub Actions 会检查版本、运行测试、构建 Apple 芯片 Mac 安装包并发布到 Releases。发布成功后，将 README 的安装包直链更新为新版本。发布说明在 `.github/workflows/release.yml` 中维护。
 
 ## 题库与存档
 

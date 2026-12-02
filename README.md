@@ -10,7 +10,7 @@
 
 ## 开始使用
 
-**[下载 macOS 安装包（Apple 芯片）](https://github.com/zoezhu/word-guess/releases/latest)**
+**[下载 macOS 安装包（Apple 芯片）](https://github.com/zoezhu/word-guess/releases/download/v0.2.2/word-guess-0.2.2-arm64-mac.zip)** · [所有版本](https://github.com/zoezhu/word-guess/releases)
 
 适用于运行 macOS 13 或更新版本的 Apple 芯片（M 系列）Mac。
 
